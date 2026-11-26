@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лаб 10 — Зургийн цомог</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/utils.js" defer></script>
+  <script src="js/photoTools.js" defer></script>
+  <script src="js/objectTools.js" defer></script>
+  <script src="js/validators.js" defer></script>
+  <script src="js/album.js" defer></script>
+  <script src="js/featuredAlbum.js" defer></script>
+  <script src="js/bugs.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="#">📷 Миний зургийн цомог</a>
+    <nav><a href="#gallery">Цомог</a><a href="#add-photo">Зураг нэмэх</a><a href="#stats">Статистик</a></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">ЛАБОРАТОРИЙН АЖИЛ №10</p>
+      <h1>Дурсамж бүр<br>өөрийн түүхтэй.</h1>
+      <p>Зургаа нэм, таалагдсан зургаа like дарж онцлоорой.</p>
+      <a class="hero-button" href="#gallery">Цомог үзэх ↓</a>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="section-title">
+        <div><p class="eyebrow">PHOTO COLLECTION</p><h2>Зургийн цомог</h2></div>
+        <span id="photoCount" class="count">0 зураг</span>
+      </div>
+      <div id="featuredArea" class="featured-area" hidden>
+        <p class="featured-label">✦ ОНЦЛОХ ЗУРГУУД</p>
+        <div id="featuredCards" class="photo-grid featured-grid"></div>
+      </div>
+      <div id="photoCards" class="photo-grid"></div>
+      <p id="emptyState" class="empty-state" hidden>Одоогоор зураг алга. Доорх формоор анхны зургаа нэмээрэй.</p>
+    </section>
+
+    <section class="section add-section" id="add-photo">
+      <div class="form-intro">
+        <p class="eyebrow">ADD A MEMORY</p>
+        <h2>Шинэ зураг нэмэх</h2>
+        <p>Зургийн мэдээллээ бөглөөд цомогтоо нэмээрэй. Зургийн URL оруулахгүй бол жишээ зураг ашиглана.</p>
+        <div class="tip">Зураг нэмэхэд ID автоматаар үүсэж, like 0, tags хоосон массив болно.</div>
+      </div>
+      <form id="photoForm" class="photo-form" novalidate>
+        <label for="photoName">Зургийн нэр *</label>
+        <input id="photoName" name="name" type="text" placeholder="Жишээ: Хөвсгөлийн нуур">
+        <small class="error" id="nameError"></small>
+
+        <label for="photoPlace">Байршил *</label>
+        <input id="photoPlace" name="place" type="text" placeholder="Жишээ: Хөвсгөл">
+        <small class="error" id="placeError"></small>
+
+        <label for="photoDate">Огноо *</label>
+        <input id="photoDate" name="date" type="date">
+        <small class="error" id="dateError"></small>
+
+        <label for="photoUrl">Зургийн URL (заавал биш)</label>
+        <input id="photoUrl" name="url" type="url" placeholder="https://example.com/photo.jpg">
+        <small class="error" id="urlError"></small>
+
+        <button type="submit" class="button">Цомогт нэмэх <span>→</span></button>
+        <p id="formStatus" class="status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="section stats-section" id="stats">
+      <div class="section-title">
+        <div><p class="eyebrow">PHOTO INSIGHTS</p><h2>Байршлаар ангилсан зураг</h2></div>
+      </div>
+      <div class="chart-card">
+        <canvas id="placeChart" width="900" height="280" aria-label="Байршил тус бүрийн зургийн тоо"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>© 2026 Миний зургийн цомог</span><span>JavaScript · Array · Object · Class</span></footer>
+</body>
+</html>
